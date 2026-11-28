@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Bh}{\hat{\mathcal{B}}}
+\newcommand{\Ah}{\hat{\mathcal{A}}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\asc}{\operatorname{asc}}
+\newcommand{\Ascbot}{\operatorname{Ascbot}}
+\newcommand{\Asctop}{\operatorname{Asctop}}
+\newcommand{\Nub}{\operatorname{Nub}}
+\newcommand{\std}{\operatorname{std}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Stir}[2]{S(#1,#2)}
+
+\title[3121-avoiding revised ascent sequences]{Proof of a conjecture of Zhou and Wang on\\ $3121$-avoiding revised ascent sequences}
+\date{November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Revised ascent sequences are the Cayley permutations in which an entry is a leftmost
+occurrence if and only if it is an ascent bottom; they are counted by the Fishburn numbers.
+Zhou and Wang (\emph{Australas.\ J.\ Combin.}\ 95(2) (2026), Conjecture~7.3) conjectured that
+the number of revised ascent sequences of length $n+1$ avoiding the pattern $3121$ equals the
+number of modified ascent sequences of length $n$ avoiding $221$. We prove this conjecture.
+Equivalently, we show
+\[
+\sum_{n\ge 0}\bigl|\Bh_{n+1}(3121)\bigr|\,t^{n}
+ \;=\;1+\sum_{i\ge 1}\frac{1}{\prod_{j=1}^{i-1}(1-jt)}\Bigl(\frac{t}{1-t}\Bigr)^{i},
+\]
+which by a theorem of Cerbai is also the generating function of $221$-avoiding modified ascent
+sequences. The proof has three steps. First, a $3121$-avoiding revised ascent sequence is
+encoded by a $121$-avoiding word with an extra condition, together with lengths of runs of
+the maximal letter. Second, an exponential generating function for these words (in the size
+of the alphabet) satisfies an autonomous differential equation whose solution involves the
+tree function. Third, a formal change of variables for the Borel--Laplace transform turns
+this into Cerbai's Stirling-number generating function.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Definitions}
+For $n\ge1$ let $[n]=\{1,\dots,n\}$. A word $x=x_1\cdots x_n$ of positive integers is a
+\emph{Cayley permutation} if every integer between $1$ and $\max(x)$ occurs in $x$. Let
+$\Nub(x)=\{\min x^{-1}(a): a\in x\}$ be the set of positions of leftmost occurrences, and
+\[
+\Ascbot(x)=\{1\}\cup\{i\in[n-1]: x_i<x_{i+1}\},\qquad
+\Asctop(x)=\{1\}\cup\{i: 2\le i\le n,\ x_{i-1}<x_i\}.
+\]
+Following Zhou~\cite{Zhou}, a \emph{revised ascent sequence} is a Cayley permutation with
+$\Ascbot(x)=\Nub(x)$. Following Cerbai and Claesson~\cite{CC}, a \emph{modified ascent
+sequence} is a Cayley permutation with $\Asctop(x)=\Nub(x)$; these are exactly the images of
+ascent sequences under the classical hat map of Bousquet-M\'elou, Claesson, Dukes and Kitaev~\cite{BCDK}.
+Write $\Bh_n$ and $\Ah_n$ for the sets of revised and modified ascent sequences of length $n$.
+Then $|\Bh_{n+1}|=|\Ah_n|$ is the $n$th Fishburn number~\cite{Zhou}.
+
+The \emph{standardization} $\std(w)$ of a word $w$ replaces its smallest letters by $1$,
+the next smallest by $2$, and so on. A word $x$ \emph{contains} a Cayley permutation
+$\sigma$ of length $k$ if some subsequence $x_{i_1}\cdots x_{i_k}$ ($i_1<\dots<i_k$)
+satisfies $\std(x_{i_1}\cdots x_{i_k})=\sigma$; otherwise $x$ \emph{avoids} $\sigma$.
+For a set $\mathcal X$ of words, $\mathcal X(\sigma)$ denotes its $\sigma$-avoiding elements.
+For example, $\Bh_4=\{1111,2121,2122,2212,3123\}$.
+
+\subsection{The conjecture}
+Zhou and Wang~\cite{ZW} studied revised ascent sequences avoiding a pattern of length~$4$ and
+proposed the following conjecture (they had checked it for $n\le 11$).
+
+\begin{conjecture}[Zhou--Wang~{\cite[Conjecture 7.3]{ZW}}]\label{conj}
+For $n\ge1$, $|\Bh_{n+1}(3121)|=|\Ah_n(221)|$.
+\end{conjecture}
+
+The right-hand side was computed by Cerbai~\cite[Proposition~6.6]{Cerbai} (OEIS
+\href{https://oeis.org/A368636}{A368636}): for $n\ge1$,
+\begin{equation}\label{eq:cerbai}
+|\Ah_n(221)|=a_n:=\sum_{k=1}^{n}\sum_{i=1}^{k}\Stir{k-1}{i-1}\binom{n-1-k+i}{i-1},
+\end{equation}
+where $\Stir{\cdot}{\cdot}$ denotes Stirling numbers of the second kind. We also set $a_0=1$.
+
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj} is true. More precisely, $|\Bh_{n+1}(3121)|=a_n$ for all $n\ge0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:Agf}
+$\displaystyle A(t):=\sum_{n\ge0}a_nt^n=1+\sum_{i\ge1}\Bigl(\frac{t}{1-t}\Bigr)^{i}\prod_{j=1}^{i-1}\frac{1}{1-jt}$.
+\end{lemma}
+\begin{proof}
+Put $\beta_k(t):=\sum_{d\ge0}\Stir{d}{k}t^d=t^k/\prod_{j=1}^k(1-jt)$; this is the
+classical generating function of Stirling numbers with $k$ blocks. By \eqref{eq:cerbai},
+\[
+\sum_{n\ge1}a_nt^n=\sum_{k,i\ge1}\Stir{k-1}{i-1}t^k\sum_{n\ge k}\binom{n-k+i-1}{i-1}t^{n-k}
+=\sum_{i\ge1}\frac{t\,\beta_{i-1}(t)}{(1-t)^i}. \qedhere
+\]
+\end{proof}
+
+So Theorem~\ref{thm:main} is equivalent to the following.
+
+\begin{theorem}\label{thm:gf}
+$\displaystyle\sum_{N\ge1}|\Bh_N(3121)|\,t^N \;=\; t\,A(t)\;=\;t+\sum_{i\ge1}\frac{t^{i+1}}{(1-t)^i\prod_{j=1}^{i-1}(1-jt)}.$
+\end{theorem}
+
+All power series below have rational coefficients. We write $\Q[[t]][[u]]$ for power series in
+$u$ whose coefficients are power series in $t$. Infinite sums converge in the $t$-adic and
+$u$-adic topologies; every rearrangement used below is justified by the fact that only finitely
+many terms contribute to each monomial $t^au^b$.
+
+\section{From $3121$-avoiding revised ascent sequences to words}
+
+\begin{lemma}[local form of the definition]\label{lem:local}
+A Cayley permutation $x$ of length $N$ is a revised ascent sequence if and only if, for every
+$2\le i\le N$, position $i$ is a leftmost occurrence exactly when $i\le N-1$ and $x_i<x_{i+1}$.
+\end{lemma}
+\begin{proof}
+Position $1$ lies in both $\Ascbot(x)$ and $\Nub(x)$; for $i\ge2$, membership in each set is as
+stated.
+\end{proof}
+
+\begin{lemma}[Zhou~\cite{Zhou}]\label{lem:first}
+If $x\in\Bh_N$ then $x_1=\max(x)$.
+\end{lemma}
+\begin{proof}
+Let $m=\max(x)$ and let $i$ be the position of its leftmost occurrence. If $i\ge2$, then
+Lemma~\ref{lem:local} gives $x_i<x_{i+1}\le m$, which is impossible.
+\end{proof}
+
+From now on let $x$ be a Cayley permutation with $x_1=\max(x)=m$. Deleting every copy of $m$
+gives a word $y=y_1\cdots y_L$ on the alphabet $[m-1]$ that uses every letter of $[m-1]$, so it
+is a Cayley permutation, and the empty word when $m=1$. Write
+\begin{equation}\label{eq:runs}
+x=m^{r_0}\,y_1\,m^{r_1}\,y_2\,m^{r_2}\cdots y_L\,m^{r_L},\qquad r_0\ge1,\ r_1,\dots,r_L\ge0.
+\end{equation}
+This gives a bijection between such $x$ and pairs $(y,r)$, where $y$ is a Cayley permutation
+on $[m-1]$ and $r=(r_0,\dots,r_L)$ with $r_0\ge1$.
+
+\begin{lemma}\label{lem:3121}
+$x$ contains $3121$ if and only if $y$ contains $121$.
+\end{lemma}
+\begin{proof}
+If $y$ has an occurrence $aba$ with $a<b$, then $b\le m-1$, and $x_1=m$ precedes it, which gives
+an occurrence of $3121$ in $x$. Conversely, let $cab'a$ be an occurrence of $3121$ in $x$, with
+$c>b'>a$. Then $a<b'<c\le m$, so neither $a$ nor $b'$ equals $m$; hence $ab'a$ is an occurrence
+of $121$ in $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:runs}
+With the notation \eqref{eq:runs}, $x$ is a revised ascent sequence if and only if, for every
+$j\in[L]$:
+\begin{enumerate}
+\item[(i)] if $y_j$ is a leftmost occurrence in $y$, then $r_j\ge1$, or ($j<L$ and $y_j<y_{j+1}$);
+\item[(ii)] if $y_j$ is not a leftmost occurrence in $y$, then $r_j=0$, and ($j=L$ or $y_j\ge y_{j+1}$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:local}. A copy of $m$ at a position $\ge2$ is not a leftmost occurrence and
+is never an ascent bottom, so it imposes no condition. The entry $y_j$ is a leftmost
+occurrence in $x$ exactly when it is one in $y$. In $x$, the entry $y_j$ is followed by $m$ if
+$r_j\ge1$, by $y_{j+1}$ if $r_j=0$ and $j<L$, and by nothing if $r_j=0$ and $j=L$. So $y_j$ is
+an ascent bottom of $x$ exactly when $r_j\ge1$, or $r_j=0$, $j<L$ and $y_j<y_{j+1}$. Requiring
+``leftmost occurrence $\iff$ ascent bottom'' gives (i) and (ii).
+\end{proof}
+
+\begin{definition}
+Let $y$ be a word. Its \emph{ascent bottoms} are the indices $j$ with $y_j<y_{j+1}$, and
+$\asc(y)$ is their number. A letter is a \emph{singleton} of $y$ if it occurs exactly once.
+For $d\ge0$, let $\mathcal V_d$ be the set of Cayley permutations $y$ on $[d]$ such that
+\begin{enumerate}
+\item[(V1)] $y$ avoids $121$, and
+\item[(V2)] the letter at every ascent bottom of $y$ is a singleton of $y$.
+\end{enumerate}
+(For $d=0$, $\mathcal V_0$ contains only the empty word.) Put $e(y):=|y|+d-\asc(y)$ for
+$y\in\mathcal V_d$, and $W_d(t):=\sum_{y\in\mathcal V_d}t^{e(y)}$.
+\end{definition}
+
+\begin{proposition}\label{prop:bij}
+For $m\ge1$, the map $x\mapsto(y,r)$ of \eqref{eq:runs} is a bijection between the elements of
+$\bigcup_N\Bh_N(3121)$ with maximum $m$ and the pairs $(y,r)$ such that
+$y\in\mathcal V_{m-1}$ and
+\begin{itemize}
+\item $r_0\ge1$;
+\item $r_j\ge0$ if $j$ is an ascent bottom of $y$;
+\item $r_j\ge1$ if $y_j$ is a leftmost occurrence but $j$ is not an ascent bottom;
+\item $r_j=0$ otherwise (that is, if $y_j$ is not a leftmost occurrence).
+\end{itemize}
+The length of $x$ is $r_0+L+\sum_{j\ge1}r_j$.
+\end{proposition}
+
+For example, $y=32213\in\mathcal V_3$: its only ascent bottom is $j=4$ (the singleton $1$), the
+leftmost occurrences at $j=1,2$ are not ascent bottoms, and $j=3,5$ are repeated letters. The
+choice $r=(1,1,1,0,0,0)$ gives $x=43424213\in\Bh_8(3121)$, and $r=(1,1,1,0,1,0)$ gives
+$x=434242143\in\Bh_9(3121)$.
+\begin{proof}
+Let $x\in\Bh_N(3121)$ have maximum $m$. By Lemma~\ref{lem:first}, $x_1=m$. By
+Lemma~\ref{lem:3121}, $y$ satisfies (V1). Let $j$ be an ascent bottom of $y$. By
+Lemma~\ref{lem:runs}(ii), $y_j$ must be a leftmost occurrence. If the letter $a=y_j$
+occurred again later, then $a\,y_{j+1}\,a$ would be an occurrence of $121$ in $y$, because
+$y_{j+1}>a$. So $a$ is a singleton, which proves (V2). The conditions on $r$ now follow from
+Lemma~\ref{lem:runs}. At an ascent bottom, condition (i) holds whatever $r_j$ is. At a leftmost
+occurrence that is not an ascent bottom, condition (i) forces $r_j\ge1$. At a repeated letter,
+condition (ii) forces $r_j=0$; the inequality $y_j\ge y_{j+1}$ in (ii) holds automatically,
+because by (V2) a repeated letter is never an ascent bottom.
+
+Conversely, given such a pair $(y,r)$, define $x$ by \eqref{eq:runs}. It is a Cayley
+permutation with $x_1=\max(x)=m$. Conditions (i) and (ii) of Lemma~\ref{lem:runs} hold by the
+argument just given, read backwards, so $x$ is a revised ascent sequence. By (V1) and
+Lemma~\ref{lem:3121}, $x$ avoids $3121$. The two constructions are inverse to each other.
+\end{proof}
+
+\begin{corollary}\label{cor:red}
+$\displaystyle\sum_{N\ge1}|\Bh_N(3121)|\,t^N=t\sum_{d\ge0}\frac{W_d(t)}{(1-t)^{d+1}}$.
+\end{corollary}
+\begin{proof}
+Fix $y\in\mathcal V_d$, where $d=m-1$. Every ascent bottom of $y$ is a leftmost occurrence,
+and $y$ has exactly $d$ leftmost occurrences. Of these, $\asc(y)$ are ascent bottoms and
+$d-\asc(y)$ are not. By Proposition~\ref{prop:bij}, summing $t^{|x|}$ over the admissible $r$
+gives
+\[
+t^{L}\cdot\frac{t}{1-t}\cdot\Bigl(\frac1{1-t}\Bigr)^{\asc(y)}\Bigl(\frac{t}{1-t}\Bigr)^{d-\asc(y)}
+=\frac{t\cdot t^{e(y)}}{(1-t)^{d+1}}.
+\]
+For $d=0$ this is the term $t/(1-t)$, which accounts for the sequences $1^N$. Summing over $y$
+and $d$ gives the claim. The sum converges, because $e(y)\ge d+1$ for every nonempty $y$.
+\end{proof}
+
+\section{An exponential generating function for the words}
+
+To account for the interleaving of alphabets in the decomposition below, we use exponential
+generating functions in the size of the alphabet. Give $y\in\mathcal V_d$ the weight
+\[
+w(y):=t^{|y|-\asc(y)}(1-t)^{-d}.
+\]
+Every nonempty word has $|y|-\asc(y)\ge1$, so $w(y)\in t\,\Q[[t]]$ unless $y$ is empty. Let
+$\mathcal V_d^\bullet\subseteq\mathcal V_d$ be the set of nonempty words whose last letter is a
+singleton, and define
+\[
+\Phi(\zeta):=\sum_{d\ge0}\sum_{y\in\mathcal V_d}w(y)\frac{\zeta^d}{d!},\qquad
+\gamma(\zeta):=\sum_{d\ge1}\sum_{y\in\mathcal V^\bullet_d}w(y)\frac{\zeta^d}{d!}
+\qquad(\in\Q[[t]][[\zeta]]).
+\]
+For a finite set $X$ of positive integers, a \emph{word on $X$} uses exactly the letters of $X$.
+Standardization identifies words on $X$ with Cayley permutations on $[\,|X|\,]$, and preserves
+length, ascent bottoms, singletons and patterns. So $\mathcal V(X)$ and $\mathcal V^\bullet(X)$
+make sense, with the same weights.
+
+\begin{lemma}[decomposition at the maximal letter]\label{lem:dec}
+Let $d\ge1$ and write a Cayley permutation $y$ on $[d]$ as $y=Y_0\,d\,Y_1\,d\cdots d\,Y_s$,
+where $s\ge1$ is the number of copies of $d$. Then $y\in\mathcal V_d$ if and only if
+\begin{enumerate}
+\item[(a)] the sets of letters $X_0,\dots,X_s$ of $Y_0,\dots,Y_s$ are pairwise disjoint (and their union is $[d-1]$);
+\item[(b)] $Y_j\in\mathcal V(X_j)$ for every $j$ (the empty word being allowed);
+\item[(c)] for every $j<s$ with $Y_j$ nonempty, the last letter of $Y_j$ is a singleton.
+\end{enumerate}
+Moreover $y\in\mathcal V^\bullet_d$ if and only if, in addition, either $s=1$ and $Y_1$ is
+empty, or $Y_s\in\mathcal V^\bullet(X_s)$. Finally,
+\begin{equation}\label{eq:wdec}
+w(y)=\frac{t^{s}}{1-t}\prod_{j<s}\bigl(t^{-[Y_j\neq\emptyset]}\,w(Y_j)\bigr)\cdot w(Y_s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) If a letter $a<d$ occurred in both $Y_i$ and $Y_j$ with $i<j$, then $a\,d\,a$
+would be a $121$; this proves (a). Each $Y_j$ is a factor of $y$, so it avoids $121$. Its
+ascents are ascents of $y$, and by (a) its singletons are exactly the singletons of $y$ lying
+in $Y_j$; this proves (b). For $j<s$ with $Y_j\ne\emptyset$, the last letter of $Y_j$ is
+followed by $d$, so it is an ascent bottom of $y$, and (V2) gives (c).
+
+($\Leftarrow$) Suppose $y$ contained an occurrence $aba$ of $121$. Then $a<b$, so $a\ne d$.
+By (a) both copies of $a$ lie in a single factor $Y_j$, and since $Y_j$ is a factor, so does
+the $b$ between them. Then $Y_j$ contains $121$, contradicting (b). So $y$ satisfies (V1).
+Every ascent of $y$ lies inside some $Y_j$, or goes from the last letter of a nonempty $Y_j$
+($j<s$) to the next $d$. An ascent never starts at a copy of $d$. In the first case (V2)
+follows from (b) and (a); in the second it follows from (c).
+
+The last letter of $y$ is $d$ when $Y_s=\emptyset$, and this $d$ is a singleton exactly when
+$s=1$. Otherwise the last letter of $y$ is the last letter of $Y_s$, which by (a) is a
+singleton of $y$ exactly when it is a singleton of $Y_s$.
+
+For \eqref{eq:wdec}: $|y|=s+\sum|Y_j|$, the alphabet of $y$ has $1+\sum_j|X_j|$ letters, and
+$\asc(y)=\sum_j\asc(Y_j)+\#\{j<s:Y_j\ne\emptyset\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:ode}
+In $\Q[[t]][[\zeta]]$ we have
+\[
+\gamma'=\frac{t+\gamma}{1-t-\gamma},\quad \gamma(0)=0,\qquad\text{and}\qquad
+\Phi=\exp\Bigl(\frac{\gamma}{1-t}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+By the standard product rule for exponential generating functions, differentiating in $\zeta$
+corresponds to removing the largest letter $d$. Lemma~\ref{lem:dec} expresses what remains as
+an ordered $(s+1)$-tuple of structures on disjoint alphabets whose union is $[d-1]$. A factor
+$Y_j$ with $j<s$ is empty (weight $1$) or lies in $\mathcal V^\bullet$ (weight $w(Y_j)/t$), so
+it contributes $1+\gamma/t$; the factor $Y_s$ contributes $\Phi$. By \eqref{eq:wdec},
+\[
+\Phi'=\frac1{1-t}\sum_{s\ge1}t^s\Bigl(1+\frac{\gamma}{t}\Bigr)^s\Phi
+=\frac{\Phi}{1-t}\cdot\frac{t+\gamma}{1-t-\gamma}.
+\]
+Similarly, counting the case $s=1$, $Y_1=\emptyset$ separately,
+\[
+\gamma'=\frac1{1-t}\Bigl[t\Bigl(1+\frac\gamma t\Bigr)+\sum_{s\ge1}t^s\Bigl(1+\frac{\gamma}{t}\Bigr)^s\gamma\Bigr]
+=\frac{t+\gamma}{1-t}\Bigl(1+\frac{\gamma}{1-t-\gamma}\Bigr)=\frac{t+\gamma}{1-t-\gamma}.
+\]
+Both geometric series converge because every coefficient of $t+\gamma$ is divisible by $t$.
+Also $\gamma(0)=0$ and $\Phi(0)=1$. Finally $\Phi'/\Phi=\gamma'/(1-t)$, so
+$\bigl(\Phi e^{-\gamma/(1-t)}\bigr)'=0$, and comparing constant terms gives
+$\Phi=e^{\gamma/(1-t)}$.
+\end{proof}
+
+\section{A formal change of variables for the Borel--Laplace transform}
+
+\begin{definition}
+For $f=\sum_{d\ge0}f_d\,u^d\in\Q[[t]][[u]]$ define
+$\displaystyle\Lam[f]:=\sum_{d\ge0}d!\,f_d\,t^d\in\Q[[t]]$.
+\end{definition}
+The sum converges $t$-adically, and $\Lam$ is $\Q[[t]]$-linear. Formally,
+$\Lam[f](t)=\frac1t\int_0^\infty e^{-u/t}f(u)\,du$, but we only use the following two
+algebraic facts. In both, $f'$ denotes $\partial f/\partial u$.
+
+\begin{lemma}[integration by parts]\label{lem:ibp}
+For all $f\in\Q[[t]][[u]]$, $\Lam[f-tf']=f(0)$, i.e.\ $\Lam[f]=f(0)+t\Lam[f']$.
+\end{lemma}
+\begin{proof}
+$t\Lam[f']=\sum_{d\ge0}d!\,(d+1)f_{d+1}t^{d+1}=\sum_{d\ge1}d!\,f_dt^d=\Lam[f]-f_0$.
+\end{proof}
+
+\begin{lemma}[change of variables]\label{lem:cov}
+Let $\rho\in\Q[[t]][[u]]$ with $\rho(0)=0$, and put $\omega(u)=u+t\rho(u)$. Then for every
+$f\in\Q[[t]][[\zeta]]$,
+\[
+\Lam[f]=\Lam\bigl[f(\omega(u))\,\omega'(u)\,e^{-\rho(u)}\bigr].
+\]
+\end{lemma}
+\begin{proof}
+Since $\omega(0)=0$, the composition $f(\omega(u))$ is defined. Let
+$g:=\sum_{k\ge0}t^kf^{(k)}$; the coefficient of $\zeta^d$ is
+$\sum_k t^k\frac{(d+k)!}{d!}f_{d+k}$, which converges $t$-adically. Then $g-tg'=f$, so
+$\Lam[f]=g(0)$ by Lemma~\ref{lem:ibp}. Put $h(u):=g(\omega(u))\,e^{-\rho(u)}$. Using
+$\omega'=1+t\rho'$,
+\[
+h-th'=e^{-\rho}\bigl[g(\omega)(1+t\rho')-t\,g'(\omega)\,\omega'\bigr]
+=e^{-\rho}\,\omega'\,\bigl[g(\omega)-t g'(\omega)\bigr]=f(\omega)\,\omega'\,e^{-\rho}.
+\]
+By Lemma~\ref{lem:ibp}, $\Lam[f(\omega)\omega'e^{-\rho}]=h(0)=g(0)\,e^{0}=\Lam[f]$.
+\end{proof}
+
+The point of Lemma~\ref{lem:cov} is that the kernel $e^{-u/t}$ changes into
+$e^{-\omega(u)/t}=e^{-u/t}e^{-\rho(u)}$. Because $\omega(u)-u$ is divisible by $t$, the
+correction factor $e^{-\rho}$ is an honest power series.
+
+\section{Proof of Theorem~\ref{thm:gf}}
+
+By Corollary~\ref{cor:red} and the definition of $w$,
+\begin{equation}\label{eq:lamphi}
+\sum_{N\ge1}|\Bh_N(3121)|t^N=t\sum_{d\ge0}\frac{W_d(t)}{(1-t)^{d+1}}
+=\frac{t}{1-t}\sum_{d\ge0}t^d\sum_{y\in\mathcal V_d}w(y)=\frac{t}{1-t}\,\Lam[\Phi].
+\end{equation}
+
+\begin{lemma}\label{lem:subst}
+Let $\omega(u):=u-t(e^u-1)$. Then $\gamma(\omega(u))=t(e^u-1)$.
+\end{lemma}
+\begin{proof}
+Put $P(u,v):=\dfrac{(t+v)(1-te^u)}{1-t-v}\in\Q[[t]][[u,v]]$; it is a power series because
+$1-t$ is a unit of $\Q[[t]]$. By Proposition~\ref{prop:ode}, $\eta(u):=\gamma(\omega(u))$
+satisfies
+$\eta'=\gamma'(\omega)\,\omega'=P(u,\eta)$ and $\eta(0)=0$. The series $\kappa(u):=t(e^u-1)$
+also satisfies $\kappa(0)=0$, and $P(u,\kappa)=te^u(1-te^u)/(1-te^u)=te^u=\kappa'$. A formal
+differential equation $v'=P(u,v)$ with $v(0)=0$ has at most one solution in $\Q[[t]][[u]]$,
+since the coefficient of $u^{k+1}$ is determined by those of $u^0,\dots,u^k$. Hence
+$\eta=\kappa$.
+\end{proof}
+
+Now apply Lemma~\ref{lem:cov} to $f=\Phi$ with $\rho(u)=-(e^u-1)$, so that
+$\omega(u)=u-t(e^u-1)$ and $\omega'(u)=1-te^u$. By Proposition~\ref{prop:ode} and
+Lemma~\ref{lem:subst}, $\Phi(\omega(u))=\exp\bigl(t(e^u-1)/(1-t)\bigr)$, and therefore
+\[
+\Phi(\omega(u))\,\omega'(u)\,e^{-\rho(u)}=(1-te^u)\exp\Bigl(\frac{t(e^u-1)}{1-t}+(e^u-1)\Bigr)=(1-te^u)\,E(u),
+\]
+where $E(u):=\exp\bigl((e^u-1)/(1-t)\bigr)$.
+Since $E'=e^uE/(1-t)$, we have $(1-te^u)E=E-t(1-t)E'$. By Lemma~\ref{lem:ibp},
+$t\Lam[E']=\Lam[E]-E(0)=\Lam[E]-1$. Hence
+\[
+\Lam[\Phi]=\Lam[E]-(1-t)\bigl(\Lam[E]-1\bigr)=(1-t)+t\,\Lam[E].
+\]
+Finally, $d!\,[u^d]\,(e^u-1)^k/k!=\Stir dk$, so
+\[
+\Lam[E]=\sum_{d\ge0}t^d\sum_{k=0}^{d}\frac{\Stir dk}{(1-t)^k}
+=\sum_{k\ge0}\frac{\beta_k(t)}{(1-t)^k}
+=\sum_{k\ge0}\frac{t^k}{(1-t)^k\prod_{j=1}^k(1-jt)}.
+\]
+Substituting into \eqref{eq:lamphi},
+\[
+\sum_{N\ge1}|\Bh_N(3121)|t^N=t+\frac{t^2}{1-t}\sum_{k\ge0}\frac{t^k}{(1-t)^k\prod_{j=1}^k(1-jt)}
+=t+\sum_{i\ge1}\frac{t^{i+1}}{(1-t)^i\prod_{j=1}^{i-1}(1-jt)}=t\,A(t),
+\]
+by Lemma~\ref{lem:Agf}. This proves Theorem~\ref{thm:gf}, hence Theorem~\ref{thm:main} and
+Conjecture~\ref{conj}. \qed
+
+\section{Remarks}
+
+\begin{remark}[a closed form for the word series]
+Solving Proposition~\ref{prop:ode}: with $H:=t+\gamma$ one gets $(1/H-1)\,H'=1$, so
+$He^{-H}=t\,e^{-t}e^{\zeta}$. Thus $H=T(te^{-t}e^\zeta)$, where $T(w)=\sum_{n\ge1}n^{n-1}w^n/n!$
+is the tree function, and $\Phi=\exp\bigl((T(te^{-t}e^{\zeta})-t)/(1-t)\bigr)$.
+Lemma~\ref{lem:subst} expresses the same fact through $u=\log(H/t)$. Expanding
+$e^{\alpha T(w)}=\sum_n\alpha(\alpha+n)^{n-1}w^n/n!$ gives an Abel-type formula, but it is not
+needed above.
+\end{remark}
+
+\begin{remark}[no simple bijection]
+The natural bijection $\Ah_n\to\Bh_{n+1}$, obtained by composing the inverse of the classical
+hat map (from ascent sequences of length $n$ onto $\Ah_n$) with Zhou's map $\eta$ (from ascent
+sequences of length $n$ onto $\Bh_{n+1}$), does not map $\Ah_n(221)$ onto $\Bh_{n+1}(3121)$; it
+already fails for $n=4$. The distributions of the maximum entry on the two sides also differ,
+already for $n=4$. Finding a direct bijective proof of
+Theorem~\ref{thm:main} remains open.
+\end{remark}
+
+\begin{remark}[on Conjecture 7.4 of \cite{ZW}]
+As printed, \cite[Conjecture~7.4]{ZW} asserts $|\Bh_n(1233)|=|S_n(31\bar5\bar42)|$, where $S_n(31\bar5\bar42)$ is the set of permutations in which every
+occurrence of $312$ extends to an occurrence of $31542$. The data instead give
+$|\Bh_{n+1}(1233)|=|S_n(31\bar5\bar42)|$ (OEIS A137550): for example $|\Bh_4(1233)|=5$ while
+$|S_4(31\bar5\bar42)|=|S_4(312)|=14=|\Bh_5(1233)|$. This is presumably an index shift in the
+statement. We have not attempted Conjectures~7.2 and 7.4.
+\end{remark}
+
+\begin{remark}[computer verification]
+Independently of the proof, we checked the following by computer. (1) A direct enumeration of
+$\Bh_N(3121)$ agrees with Cerbai's numbers $a_{N-1}$ for $N\le15$; Zhou and Wang checked
+$n\le11$. (2) Lemmas~\ref{lem:3121} and \ref{lem:runs} and Proposition~\ref{prop:bij} hold
+exhaustively for $N\le9$ (Lemma~\ref{lem:runs} for all Cayley words with $N\le6$).
+(3) Proposition~\ref{prop:ode} agrees with brute-force counts of $\mathcal V_d$ for $d\le4$.
+(4) Lemmas~\ref{lem:ibp}, \ref{lem:cov} and \ref{lem:subst} hold on truncated series up to
+order $t^8$ (Lemma~\ref{lem:cov} on random inputs). (5) Theorem~\ref{thm:gf} holds coefficientwise up to $t^{30}$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Cerbai} G.~Cerbai, \emph{Pattern-avoiding modified ascent sequences},
+Electron.\ J.\ Combin.\ \textbf{32}(3) (2025), \#P3.6; arXiv:2401.10027.
+\bibitem{CC} G.~Cerbai and A.~Claesson, \emph{Fishburn trees}, Adv.\ Appl.\ Math.\
+\textbf{151} (2023), 102592.
+\bibitem{BCDK} M.~Bousquet-M\'elou, A.~Claesson, M.~Dukes and S.~Kitaev, \emph{$(2+2)$-free
+posets, ascent sequences and pattern avoiding permutations}, J.\ Combin.\ Theory Ser.\ A
+\textbf{117} (2010), 884--909.
+\bibitem{Zhou} R.~D.~P.~Zhou, \emph{Pattern avoidance in revised ascent sequences},
+Discrete Math.\ \textbf{348} (2025); arXiv:2505.05171.
+\bibitem{ZW} R.~D.~P.~Zhou and C.~Wang, \emph{Revised ascent sequences avoiding a pattern of
+length 4}, Australas.\ J.\ Combin.\ \textbf{95}(2) (2026), 335--363.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+sequences A368636 and A137550, \url{https://oeis.org}.
+\end{thebibliography}
+
+\end{document}

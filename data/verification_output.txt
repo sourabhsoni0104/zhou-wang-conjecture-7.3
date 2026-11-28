@@ -1,0 +1,100 @@
+### verification run: Sat Nov 28 13:58:36 IST 2026
+
+### 1. generators agree with brute force (definition of B_n and A_n)
+n=1: |B_n| = 1  (generator agrees with brute force)
+n=2: |B_n| = 1  (generator agrees with brute force)
+n=3: |B_n| = 2  (generator agrees with brute force)
+n=4: |B_n| = 5  (generator agrees with brute force)
+n=5: |B_n| = 15  (generator agrees with brute force)
+n=6: |B_n| = 53  (generator agrees with brute force)
+n=7: |B_n| = 217  (generator agrees with brute force)
+B_4 = [(1, 1, 1, 1), (2, 1, 2, 1), (2, 1, 2, 2), (2, 2, 1, 2), (3, 1, 2, 3)]
+n=1: |A_n| = 1  (generator agrees with brute force)
+n=2: |A_n| = 2  (generator agrees with brute force)
+n=3: |A_n| = 5  (generator agrees with brute force)
+n=4: |A_n| = 15  (generator agrees with brute force)
+n=5: |A_n| = 53  (generator agrees with brute force)
+n=6: |A_n| = 217  (generator agrees with brute force)
+n=7: |A_n| = 1014  (generator agrees with brute force)
+
+### 2. Conjecture 7.3 numerically: |B_{n+1}(3121)| vs |A_n(221)| vs Cerbai's formula
+ n | |B_{n+1}(3121)| | |A_n(221)| | Cerbai formula
+ 0 |               1 |          1 |              1
+ 1 |               1 |          1 |              1
+ 2 |               2 |          2 |              2
+ 3 |               5 |          5 |              5
+ 4 |              14 |         14 |             14
+ 5 |              44 |         44 |             44
+ 6 |             155 |        155 |            155
+ 7 |             607 |        607 |            607
+ 8 |            2617 |       2617 |           2617
+ 9 |           12306 |      12306 |          12306
+Conjecture 7.3 holds for all n <= 9 : True
+
+Context: the other conjectures of Zhou-Wang, Section 7 (|B_n(sigma)| for n = 1..9)
+1112 [1, 1, 2, 5, 15, 53, 216, 998, 5155]
+1121 [1, 1, 2, 5, 15, 53, 216, 998, 5155]
+2122 [1, 1, 2, 4, 9, 23, 67, 222, 830]
+2212 [1, 1, 2, 4, 9, 23, 67, 222, 830]
+1223 [1, 1, 2, 5, 15, 53, 215, 977, 4880]
+2123 [1, 1, 2, 5, 15, 53, 215, 977, 4880]
+2331 [1, 1, 2, 5, 15, 49, 165, 562, 1928]
+4231 [1, 1, 2, 5, 15, 49, 165, 562, 1928]
+1233 [1, 1, 2, 5, 14, 43, 144, 522, 2030]
+A137550 (permutations avoiding 31-bar5-bar4-2), offset 0: 1, 1, 2, 5, 14, 43, 144, 522, 2030, 8398, ...
+Note: |B_n(1233)| matches A137550(n-1), i.e. |B_{n+1}(1233)| = |S_n(31-bar5-bar4-2)|.
+
+### 3. direct C enumeration of B_N(3121), N <= 15 (compare with A368636(N-1))
+1 1
+2 1
+3 2
+4 5
+5 14
+6 44
+7 155
+8 607
+9 2617
+10 12306
+11 62587
+12 341790
+13 1991916
+14 12324031
+15 80587935
+
+### 4. structural lemmas and the bijection of Section 2
+N=1: |B_N(3121)| =     1   admissible pairs (y, r) =     1
+N=2: |B_N(3121)| =     1   admissible pairs (y, r) =     1
+N=3: |B_N(3121)| =     2   admissible pairs (y, r) =     2
+N=4: |B_N(3121)| =     5   admissible pairs (y, r) =     5
+N=5: |B_N(3121)| =    14   admissible pairs (y, r) =    14
+N=6: |B_N(3121)| =    44   admissible pairs (y, r) =    44
+N=7: |B_N(3121)| =   155   admissible pairs (y, r) =   155
+N=8: |B_N(3121)| =   607   admissible pairs (y, r) =   607
+N=9: |B_N(3121)| =  2617   admissible pairs (y, r) =  2617
+Lemma 7 verified: True | Lemma 8 verified (N<=6, all Cayley words): True | Proposition 10 bijection verified: True
+
+### 5. EGF system of Section 3 vs brute force
+0 brute [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 
+  ode   [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+1 brute [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1] 
+  ode   [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+2 brute [0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15] 
+  ode   [0, 0, 0, 1, 3, 5, 7, 9, 11, 13, 15]
+3 brute [0, 0, 0, 0, 1, 8, 22, 43, 71, 106, 148] 
+  ode   [0, 0, 0, 0, 1, 8, 22, 43, 71, 106, 148]
+4 brute [0, 0, 0, 0, 0, 1, 19, 90, 251, 539, 991] 
+  ode   [0, 0, 0, 0, 0, 1, 19, 90, 251, 539, 991]
+ALL MATCH
+
+### 6. Borel-Laplace lemmas of Sections 4-5 on truncated series
+Lemma 15 and Lemma 16 hold on random inputs (to t^8): True
+Lemma 17  gamma(u - t(e^u-1)) = t(e^u-1): True
+Lambda[Phi] = (1-t) + t*Lambda[E]: True
+  Lambda[Phi] coefficients: [1, 0, 1, 3, 9, 30, 111, 452, 2010]
+
+### 7. the final generating-function identity, coefficients t^1..t^30
+coefficients of t^1..t^30
+ODE side     : [1, 1, 2, 5, 14, 44, 155, 607, 2617, 12306, 62587, 341790, 1991916, 12324031] ...
+product side : [1, 1, 2, 5, 14, 44, 155, 607, 2617, 12306, 62587, 341790, 1991916, 12324031] ...
+Cerbai (A368636 shifted): [1, 1, 2, 5, 14, 44, 155, 607, 2617, 12306, 62587, 341790, 1991916, 12324031] ...
+all three agree up to t^30: True

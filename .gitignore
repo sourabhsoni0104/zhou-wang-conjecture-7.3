@@ -1,0 +1,13 @@
+# build outputs
+code/enum3121
+__pycache__/
+*.pyc
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# OS / editor
+.DS_Store
+.venv/
